@@ -6,6 +6,9 @@ const verifyToken = require("../middleware/middleware");
 router.get("/", (req, res) => {
   res.json("Hello world");
 });
+router.get("/health", (req, res) => {
+  res.json({ ok: true, message: "Hello world" });
+});
 
 router.post("/login", (req, res) => {
   console.log(req.body);

@@ -10,3 +10,5 @@ app.use("/", router);
 app.listen(8000, () => {
   console.log("app listening 8000");
 });
+
+module.exports = app;
