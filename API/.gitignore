@@ -1,5 +1,4 @@
 .env
 node_modules
-/generated
 script.js
 notes.md
