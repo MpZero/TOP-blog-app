@@ -1,8 +1,18 @@
 const { Router } = require("express");
 const router = Router();
 const passport = require("../passport/passport");
-const generateJwtToken = require("../utils/jwtToken/generateJwtToken");
-const { createUser } = require("../../prisma/queries/userQueries");
+const {
+  postRegister,
+  postLogin,
+  postLogout,
+} = require("../controllers/sessionController");
+// const {
+//   getPosts,
+//   postPosts,
+//   getPostInfo,
+//   updatePostInfo,
+//   deletePost,
+// } = require("../controllers/postController");
 
 router.get("/", (req, res) => {
   res.json("Hello world");
@@ -11,28 +21,36 @@ router.get("/health", (req, res) => {
   res.json({ ok: true, message: "Hello world" });
 });
 
-router.post("/register", async (req, res) => {
-  const user = { name: "John", pw: "pw" };
-  const newUser = await createUser(user);
-});
+router.post("/register", postRegister);
 
-router.post("/login", async (req, res) => {
-  const user = { id: 1, name: "John", pw: "pw" };
-  const token = generateJwtToken(user.id);
-  res.json({ token });
-});
+router.post("/login", postLogin);
+
 router.get("/example1", (req, res) => {
   res.json({ message: "This route is UNprotected", user: req.user });
 });
 
 router.use(passport.authenticate("jwt", { session: false }));
 
+// router.get("/posts", getPosts);
+// router.post("/posts", postPosts);
+// router.get("/posts/:id", getPostInfo);
+// router.post("/posts/:id", updatePostInfo);
+// router.post("/posts/:id", deletePost);
+
+// router.post("/posts/comment", postComment);
+
+router.post("/logout", postLogout);
+
 router.get("/protectedGet", (req, res) => {
-  res.json({ message: "This GET route is protected", user: req.user });
+  res.json({
+    message: "This GET route is protected",
+    user: req.user,
+    reqbody,
+  });
 });
 
 router.post("/protectedPost", (req, res) => {
-  res.json({ message: "Protected POST route!", user: req.user });
+  res.json({ message: "Protected POST route!!", user: req.user });
 });
 
 module.exports = router;

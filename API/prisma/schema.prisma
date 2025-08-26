@@ -15,17 +15,31 @@ datasource db {
 }
 
 model User {
-  id       Int    @id @default(autoincrement())
-  name     String @unique
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
   password String
   posts    Post[]
+  comments Comment[]
 }
 
 model Post {
-  id        Int     @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   title     String
-  content   String?
-  published Boolean @default(false)
-  author    User    @relation(fields: [authorId], references: [id])
+  content   String
+  date      DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  published Boolean   @default(false)
+  comments  Comment[]
+  author    User      @relation(fields: [authorId], references: [id])
   authorId  Int
+}
+
+model Comment {
+  id      Int      @id @default(autoincrement())
+  content String
+  date    DateTime @default(now())
+  post    Post     @relation(fields: [postId], references: [id])
+  postId  Int
+  user    User     @relation(fields: [userId], references: [id])
+  userId  Int
 }

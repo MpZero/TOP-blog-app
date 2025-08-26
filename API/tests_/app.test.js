@@ -11,3 +11,17 @@ describe("GET /health", () => {
     expect(res.body.message).toBe("Hello world");
   });
 });
+
+// beforeAll(async () => {
+//   await prisma.user.deleteMany({});
+// });
+
+// test("creates and fetches user", async () => {
+//   const user = await prisma.user.create({
+//     data: {
+//       name: "test",
+//       password: "test",
+//     },
+//   });
+//   expect(user.name).toBe("test");
+// });

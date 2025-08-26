@@ -1,4 +1,7 @@
 .env
+.env.test
 node_modules
 script.js
 notes.md
+tests_/mocks_
+tests_/jwtToken.test.js
