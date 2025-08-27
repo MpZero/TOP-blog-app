@@ -6,13 +6,13 @@ const {
   postLogin,
   postLogout,
 } = require("../controllers/sessionController");
-// const {
-//   getPosts,
-//   postPosts,
-//   getPostInfo,
-//   updatePostInfo,
-//   deletePost,
-// } = require("../controllers/postController");
+const {
+  postPosts,
+  getPosts,
+  //   getPostInfo,
+  //   updatePostInfo,
+  //   deletePost,
+} = require("../controllers/postController");
 
 router.get("/", (req, res) => {
   res.json("Hello world");
@@ -31,8 +31,8 @@ router.get("/example1", (req, res) => {
 
 router.use(passport.authenticate("jwt", { session: false }));
 
-// router.get("/posts", getPosts);
-// router.post("/posts", postPosts);
+router.get("/posts", getPosts);
+router.post("/posts", postPosts);
 // router.get("/posts/:id", getPostInfo);
 // router.post("/posts/:id", updatePostInfo);
 // router.post("/posts/:id", deletePost);

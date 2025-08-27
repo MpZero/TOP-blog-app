@@ -30,16 +30,18 @@ model Post {
   updatedAt DateTime  @updatedAt
   published Boolean   @default(false)
   comments  Comment[]
-  author    User      @relation(fields: [authorId], references: [id])
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  Int
+
+  @@unique([title, authorId])
 }
 
 model Comment {
   id      Int      @id @default(autoincrement())
   content String
   date    DateTime @default(now())
-  post    Post     @relation(fields: [postId], references: [id])
+  post    Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId  Int
-  user    User     @relation(fields: [userId], references: [id])
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId  Int
 }
