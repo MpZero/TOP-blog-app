@@ -9,7 +9,7 @@ const {
 const {
   postPosts,
   getPosts,
-  //   getPostInfo,
+  getPostInfo,
   //   updatePostInfo,
   //   deletePost,
 } = require("../controllers/postController");
@@ -29,11 +29,11 @@ router.get("/example1", (req, res) => {
   res.json({ message: "This route is UNprotected", user: req.user });
 });
 
-router.use(passport.authenticate("jwt", { session: false }));
+// router.use(passport.authenticate("jwt", { session: false }));
 
 router.get("/posts", getPosts);
 router.post("/posts", postPosts);
-// router.get("/posts/:id", getPostInfo);
+router.get("/posts/:id", getPostInfo);
 // router.post("/posts/:id", updatePostInfo);
 // router.post("/posts/:id", deletePost);
 

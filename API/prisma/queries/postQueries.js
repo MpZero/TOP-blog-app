@@ -1,5 +1,18 @@
 const prisma = require("../prismaClient");
 
+async function findPost(id) {
+  const post = await prisma.post.findUnique({
+    where: {
+      id: id,
+    },
+    include: {
+      comments: true,
+    },
+  });
+  console.log(post);
+  return post;
+}
+
 async function findPosts() {
   const post = await prisma.post.findMany();
   console.log(post);
@@ -17,4 +30,4 @@ async function createPost(id, title, content) {
   return post;
 }
 
-module.exports = { createPost, findPosts };
+module.exports = { createPost, findPost, findPosts };

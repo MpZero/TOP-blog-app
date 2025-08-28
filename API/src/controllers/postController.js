@@ -1,4 +1,8 @@
-const { createPost, findPosts } = require("../../prisma/queries/postQueries");
+const {
+  createPost,
+  findPosts,
+  findPost,
+} = require("../../prisma/queries/postQueries");
 
 async function getPosts(req, res) {
   try {
@@ -18,6 +22,12 @@ async function getPosts(req, res) {
       message: "Couldn't get Posts.",
     });
   }
+}
+
+async function getPostInfo(req, res) {
+  const postId = parseInt(req.params.id);
+  const post = await findPost(postId);
+  res.status(200).json({ message: `found post: ${post.title}`, post });
 }
 
 async function postPosts(req, res) {
@@ -43,11 +53,11 @@ async function postPosts(req, res) {
   }
 }
 // async function getPosts(req, res) {}
-// async function getPostInfo(req, res) {}
+
 // async function updatePostInfo(req, res) {}
 // async function deletePost(req, res) {}
 
-module.exports = { getPosts, postPosts };
+module.exports = { getPosts, postPosts, getPostInfo };
 // getPostInfo,
 // updatePostInfo,
 // deletePost,
