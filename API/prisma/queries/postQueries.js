@@ -39,4 +39,26 @@ async function deletePostQuery(id) {
   return post;
 }
 
-module.exports = { createPost, findPost, findPosts, deletePostQuery };
+async function updatePostQuery(id, newPost) {
+  const boolean = newPost.published === "true" ? true : false;
+  const post = await prisma.post.update({
+    where: { id: id },
+    data: {
+      title: newPost.title,
+      content: newPost.content,
+      published: {
+        set: boolean,
+      },
+    },
+  });
+  // console.log(post);
+  return post;
+}
+
+module.exports = {
+  createPost,
+  findPost,
+  findPosts,
+  deletePostQuery,
+  updatePostQuery,
+};

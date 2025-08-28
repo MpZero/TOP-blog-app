@@ -3,6 +3,7 @@ const {
   findPosts,
   findPost,
   deletePostQuery,
+  updatePostQuery,
 } = require("../../prisma/queries/postQueries");
 
 async function getPosts(req, res) {
@@ -62,8 +63,6 @@ async function postPosts(req, res) {
   }
 }
 
-// async function updatePostInfo(req, res) {}
-
 async function deletePost(req, res) {
   try {
     const postId = parseInt(req.params.id);
@@ -81,8 +80,45 @@ async function deletePost(req, res) {
     });
   }
 }
+async function updatePostInfo(req, res) {
+  try {
+    const postId = Number(req.params.id);
+    if (!postId) {
+      return res.status(400).json({ message: "Invalid Post ID." });
+    }
 
-module.exports = { getPosts, postPosts, getPostInfo, deletePost };
+    const newPost = req.body;
+    if (!newPost || Object.keys(newPost).length === 0) {
+      return res.status(400).json({ message: "No data provided to update." });
+    }
+
+    const post = await updatePostQuery(postId, newPost);
+
+    if (!post) {
+      return res
+        .status(404)
+        .json({ message: `Post with ID ${postId} not found.` });
+    }
+
+    res.status(200).json({
+      message: `Updated Post: ${post.title}`,
+      post,
+    });
+  } catch (error) {
+    console.error("Error updating post:", error);
+    res.status(500).json({
+      message: "Internal Server Error. Couldn't update the Post.",
+    });
+  }
+}
+
+module.exports = {
+  getPosts,
+  postPosts,
+  getPostInfo,
+  deletePost,
+  updatePostInfo,
+};
 // getPostInfo,
 // updatePostInfo,
 // deletePost,
