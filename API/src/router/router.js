@@ -11,7 +11,7 @@ const {
   getPosts,
   getPostInfo,
   //   updatePostInfo,
-  //   deletePost,
+  deletePost,
 } = require("../controllers/postController");
 
 router.get("/", (req, res) => {
@@ -35,7 +35,7 @@ router.get("/posts", getPosts);
 router.post("/posts", postPosts);
 router.get("/posts/:id", getPostInfo);
 // router.post("/posts/:id", updatePostInfo);
-// router.post("/posts/:id", deletePost);
+router.post("/posts/:id/delete", deletePost);
 
 // router.post("/posts/comment", postComment);
 

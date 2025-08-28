@@ -29,5 +29,14 @@ async function createPost(id, title, content) {
   console.log(post);
   return post;
 }
+async function deletePostQuery(id) {
+  const post = await prisma.post.delete({
+    where: {
+      id: id,
+    },
+  });
+  // console.log(post);
+  return post;
+}
 
-module.exports = { createPost, findPost, findPosts };
+module.exports = { createPost, findPost, findPosts, deletePostQuery };

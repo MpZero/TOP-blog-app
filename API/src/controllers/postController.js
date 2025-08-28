@@ -2,6 +2,7 @@ const {
   createPost,
   findPosts,
   findPost,
+  deletePostQuery,
 } = require("../../prisma/queries/postQueries");
 
 async function getPosts(req, res) {
@@ -26,8 +27,16 @@ async function getPosts(req, res) {
 
 async function getPostInfo(req, res) {
   const postId = parseInt(req.params.id);
-  const post = await findPost(postId);
-  res.status(200).json({ message: `found post: ${post.title}`, post });
+  try {
+    if (postId) {
+      const post = await findPost(postId);
+      res.status(200).json({ message: `found post: ${post.title}`, post });
+    }
+  } catch (error) {
+    res.status(400).json({
+      message: "Couldn't find the Post.",
+    });
+  }
 }
 
 async function postPosts(req, res) {
@@ -52,12 +61,28 @@ async function postPosts(req, res) {
     });
   }
 }
-// async function getPosts(req, res) {}
 
 // async function updatePostInfo(req, res) {}
-// async function deletePost(req, res) {}
 
-module.exports = { getPosts, postPosts, getPostInfo };
+async function deletePost(req, res) {
+  try {
+    const postId = parseInt(req.params.id);
+    if (postId) {
+      const { title } = await deletePostQuery(postId);
+      res.status(200).json({ message: `Deleted Post: ${title}.` });
+    } else {
+      res.status(400).json({
+        message: `Couldn't find Post to delete`,
+      });
+    }
+  } catch (error) {
+    res.status(400).json({
+      message: "Couldn't delete the Post.",
+    });
+  }
+}
+
+module.exports = { getPosts, postPosts, getPostInfo, deletePost };
 // getPostInfo,
 // updatePostInfo,
 // deletePost,
