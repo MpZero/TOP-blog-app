@@ -1,4 +1,7 @@
-const { createComment } = require("../../prisma/queries/commentQueries.js");
+const {
+  createComment,
+  updateCommentQuery,
+} = require("../../prisma/queries/commentQueries.js");
 
 async function postComment(req, res) {
   try {
@@ -30,7 +33,35 @@ async function postComment(req, res) {
     });
   }
 }
-// async function updateComment(req, res) {}
+async function updateComment(req, res) {
+  try {
+    const content = req.body.content;
+    const commentId = Number(req.params.id);
+    console.log(`content: `, content, `commentId:`, commentId);
+
+    if (!commentId || isNaN(commentId) || commentId <= 0) {
+      return res.status(400).json({ message: "Invalid Comment ID." });
+    }
+
+    if (!content || typeof content !== "string" || content.trim() === "") {
+      return res
+        .status(400)
+        .json({ message: "No data provided to update comment." });
+    }
+
+    const newComment = await updateCommentQuery(content.trim(), commentId);
+    // console.log(newComment);
+
+    res.status(200).json({
+      message: `Update successful! New comment: ${newComment.content}`,
+    });
+  } catch (error) {
+    console.error("Error updating comment:", error);
+    res.status(500).json({
+      message: "Internal Server Error. Couldn't update the comment.",
+    });
+  }
+}
 // async function deleteComment(req, res) {}
 
-module.exports = { postComment };
+module.exports = { postComment, updateComment };

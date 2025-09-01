@@ -11,4 +11,16 @@ async function createComment(content, userId, postId) {
   return comment;
 }
 
-module.exports = { createComment };
+async function updateCommentQuery(content, commentId) {
+  const comment = await prisma.comment.update({
+    where: {
+      id: commentId,
+    },
+    data: {
+      content: content,
+    },
+  });
+  return comment;
+}
+
+module.exports = { createComment, updateCommentQuery };
