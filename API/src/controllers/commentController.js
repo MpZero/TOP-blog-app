@@ -1,4 +1,36 @@
-// async function getComments(req, res) {}
-// async function postComments(req, res) {}
+const { createComment } = require("../../prisma/queries/commentQueries.js");
+
+async function postComment(req, res) {
+  try {
+    const content = req.body.content;
+    const postId = Number(req.params.id);
+    const userId = req.user.id;
+    console.log(`content:`, content, `postId:`, postId, `userId:`, userId);
+
+    if (!postId) {
+      return res.status(400).json({ message: "Invalid Post ID." });
+    }
+
+    if (!content || Object.keys(content).length === 0) {
+      return res
+        .status(400)
+        .json({ message: "No data provided to post a comment." });
+    }
+
+    const comment = await createComment(content, userId, postId);
+    // console.log(`Comment returned: `, comment);
+
+    res.status(200).json({
+      message: `Posted comment: ${comment.content}`,
+    });
+  } catch (error) {
+    console.error("Error posting comment:", error);
+    res.status(500).json({
+      message: "Internal Server Error. Couldn't create the comment.",
+    });
+  }
+}
 // async function updateComment(req, res) {}
 // async function deleteComment(req, res) {}
+
+module.exports = { postComment };

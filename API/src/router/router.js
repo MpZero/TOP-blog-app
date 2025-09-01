@@ -14,6 +14,8 @@ const {
   deletePost,
 } = require("../controllers/postController");
 
+const { postComment } = require("../controllers/commentController");
+
 router.get("/", (req, res) => {
   res.json("Hello world");
 });
@@ -37,7 +39,9 @@ router.get("/posts/:id", getPostInfo);
 router.post("/posts/:id/update", updatePostInfo);
 router.post("/posts/:id/delete", deletePost);
 
-// router.post("/posts/comment", postComment);
+router.post("/posts/:id/comment", postComment);
+// router.post("/posts/:id/comment/update", updatecommentInfo);
+// router.post("/posts/:id/comment/delete", deletecomment);
 
 router.post("/logout", postLogout);
 
