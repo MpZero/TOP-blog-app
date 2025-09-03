@@ -1,6 +1,7 @@
 const {
   createComment,
   updateCommentQuery,
+  deletecommentQuery,
 } = require("../../prisma/queries/commentQueries.js");
 
 async function postComment(req, res) {
@@ -62,6 +63,21 @@ async function updateComment(req, res) {
     });
   }
 }
-// async function deleteComment(req, res) {}
+async function deleteComment(req, res) {
+  try {
+    const commentId = Number(req.params.id);
+    console.log(commentId);
 
-module.exports = { postComment, updateComment };
+    if (!commentId || isNaN(commentId) || commentId <= 0) {
+      return res.status(400).json({ message: "Invalid Post ID." });
+    }
+    await deletecommentQuery(commentId);
+  } catch (error) {
+    console.error("Error deleting comment:", error);
+    res.status(500).json({
+      message: "Internal Server Error. Couldn't delete the comment.",
+    });
+  }
+}
+
+module.exports = { postComment, updateComment, deleteComment };

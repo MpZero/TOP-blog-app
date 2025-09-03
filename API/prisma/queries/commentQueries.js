@@ -23,4 +23,13 @@ async function updateCommentQuery(content, commentId) {
   return comment;
 }
 
-module.exports = { createComment, updateCommentQuery };
+async function deletecommentQuery(id) {
+  const comment = await prisma.comment.delete({
+    where: {
+      id: id,
+    },
+  });
+  console.log(`succesfuly deleted comment ID ${id}`, comment);
+}
+
+module.exports = { createComment, updateCommentQuery, deletecommentQuery };
