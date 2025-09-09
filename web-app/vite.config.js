@@ -5,4 +5,15 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    cors: {
+      origin: "http://localhost/8000",
+    },
+  },
+  build: {
+    manifest: true,
+    rollupOptions: {
+      input: "/src/main.jsx",
+    },
+  },
 });

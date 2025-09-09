@@ -10,7 +10,7 @@ async function getPosts(req, res) {
   try {
     const posts = await findPosts();
     if (posts) {
-      res.json({
+      res.status(200).json({
         message: "All Posts",
         posts: posts,
       });
