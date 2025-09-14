@@ -1,15 +1,17 @@
-import FetchData from "../src/FetchData";
-
-import { useParams } from "react-router";
+// pages/GetPostId.jsx
+import { useParams } from "react-router-dom";
+import useFetchPosts from "../hooks/useFetchPosts";
 
 export default function GetPostId() {
   const { id } = useParams();
-  console.log(`App2`, id);
+  const { data: post, loading } = useFetchPosts(id);
+
+  if (loading) return <p>Loading...</p>;
 
   return (
-    <>
-      <h1>test</h1>
-      <FetchData id={id} />
-    </>
+    <article>
+      <h1>{post.title}</h1>
+      <p>{post.body}</p>
+    </article>
   );
 }

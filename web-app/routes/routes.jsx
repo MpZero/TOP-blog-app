@@ -1,14 +1,11 @@
-import GetPosts from "../pages/GetPosts";
-import GetPostId from "../pages/GetPostId";
+import Layout from "../pages/Layout";
+import Home from "../pages/Home";
 
 const routes = [
   {
-    path: "/posts",
-    element: <GetPosts />,
-  },
-  {
-    path: "/posts/:id",
-    element: <GetPostId />,
+    path: "/",
+    element: <Layout />,
+    children: [{ index: true, element: <Home /> }],
   },
 ];
 

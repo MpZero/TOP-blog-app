@@ -1,0 +1,38 @@
+import { Link } from "react-router";
+import useFetchPosts from "../src/hooks/useFetchPosts";
+
+export default function Home() {
+  const { data: posts, loading } = useFetchPosts();
+
+  if (loading) return <p>Loading...</p>;
+  // console.log(`Home posts`, posts);
+  // console.log(`posts length`, !posts?.length);
+
+  if (!posts?.length) return <p>No posts yet.</p>;
+
+  return (
+    <div className="grid gap-4">
+      {posts.map((post) => (
+        <article
+          key={post.id}
+          className="bg-stone-800 p-4 rounded-xl shadow hover:shadow-lg transition"
+        >
+          <h2 className="text-2xl font-semibold mb-2">{post.title}</h2>
+          <p className="text-stone-300 mb-4 ">
+            Published {new Date(post.date).toLocaleDateString()}
+          </p>
+
+          <p className="text-stone-300 mb-4 line-clamp-3">{post.content}</p>
+          <div className="flex gap-2">
+            <Link
+              to={`/posts/${post.id}`}
+              className="px-3 py-1 bg-emerald-600 rounded hover:bg-emerald-500"
+            >
+              Read more
+            </Link>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
