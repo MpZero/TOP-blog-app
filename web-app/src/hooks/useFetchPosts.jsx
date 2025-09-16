@@ -13,7 +13,7 @@ export default function useFetchPosts(id) {
         return res.json();
       })
       .then((res) => {
-        setData(res.posts || []);
+        setData(id ? res.post : res.posts || []);
         setLoading(false);
       })
       .catch((err) => {

@@ -20,9 +20,9 @@ const {
   deleteComment,
 } = require("../controllers/commentController");
 
-router.get("/", (req, res) => {
-  res.json("Hello world");
-});
+// router.get("/", (req, res) => {
+//   res.json("Hello world");
+// });
 router.get("/health", (req, res) => {
   res.json({ ok: true, message: "Hello world" });
 });
@@ -37,7 +37,7 @@ router.get("/example1", (req, res) => {
 
 // router.use(passport.authenticate("jwt", { session: false }));
 
-router.get("/posts", getPosts);
+router.get("/", getPosts);
 router.post("/posts", postPosts);
 router.get("/posts/:id", getPostInfo);
 router.post("/posts/:id/update", updatePostInfo);
