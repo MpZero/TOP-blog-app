@@ -1,4 +1,4 @@
-const { createUser } = require("../../prisma/queries/userQueries");
+const { createUser, getUser } = require("../../prisma/queries/userQueries");
 const generateJwtToken = require("../utils/jwtToken/generateJwtToken");
 
 async function postRegister(req, res) {
@@ -20,22 +20,25 @@ async function postRegister(req, res) {
 }
 
 async function postLogin(req, res) {
-  const user = req.body;
-  console.log(req.body);
-
   try {
-    if (!user) {
-      res.status(400).json({ error: "User required" });
-    }
-    if (user.id) {
-      const token = generateJwtToken(parseInt(user.id));
+    const { username, password } = req.body;
 
-      res.status(201).json({
-        message: "User logged succesfully",
-        user: { id: parseInt(user.id), name: user.name },
-        token,
-      });
+    if (!username || !password) {
+      return res.status(400).json({ error: "Username and password required" });
     }
+
+    const user = await getUser(username);
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+    // const isValid = await validPassword(password, user.password);
+    const token = generateJwtToken(user);
+
+    res.status(201).json({
+      message: "User logged succesfully",
+      user,
+      token,
+    });
   } catch (error) {
     console.error("Couldn't loggin:", error);
     res.status(500).json({ error: "Internal server error" });

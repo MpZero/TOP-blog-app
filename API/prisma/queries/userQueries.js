@@ -14,13 +14,10 @@ async function createUser(user) {
   return user1;
 }
 
-async function getUser(id) {
-  const user = await prisma.user.findUnique({
-    where: { id: id },
+async function getUser(username) {
+  return prisma.user.findUnique({
+    where: { name: username },
   });
-  console.log(user);
-
-  return user;
 }
 
 module.exports = { createUser, getUser };
