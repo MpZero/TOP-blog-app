@@ -1,12 +1,12 @@
 const prisma = require("../prismaClient");
-
+const { genPassword } = require("../../src/utils/password/passwordUtils");
 async function createUser(user) {
   // await prisma.user.deleteMany();
 
   const user1 = await prisma.user.create({
     data: {
-      name: user.name,
-      password: user.pw,
+      name: user.username,
+      password: await genPassword(user.password),
     },
   });
   console.log(user1);

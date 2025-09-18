@@ -1,8 +1,10 @@
 const { createUser, getUser } = require("../../prisma/queries/userQueries");
 const generateJwtToken = require("../utils/jwtToken/generateJwtToken");
+const { validPassword } = require("../utils/password/passwordUtils");
 
 async function postRegister(req, res) {
   const user = req.body;
+
   try {
     if (!user) {
       return res.status(400).json({ error: "Name and password are required" });
@@ -22,6 +24,7 @@ async function postRegister(req, res) {
 async function postLogin(req, res) {
   try {
     const { username, password } = req.body;
+    console.log(username, password);
 
     if (!username || !password) {
       return res.status(400).json({ error: "Username and password required" });
@@ -31,7 +34,11 @@ async function postLogin(req, res) {
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
-    // const isValid = await validPassword(password, user.password);
+    const isValid = await validPassword(password, user.password);
+    if (!isValid) {
+      return res.status(401).json({ error: "Invalid credentials" });
+    }
+
     const token = generateJwtToken(user);
 
     res.status(201).json({
