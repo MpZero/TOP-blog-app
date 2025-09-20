@@ -1,16 +1,46 @@
+import { useState } from "react";
 import { useParams } from "react-router";
 import useFetchPosts from "../src/hooks/useFetchPosts";
 
 export default function PostDetail() {
+  const apiUrl = import.meta.env.VITE_API_URL;
   const { id } = useParams();
   const { data: post, loading } = useFetchPosts(id);
+  const [message, setMessage] = useState("");
 
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
-  // console.log(post);
+
+  const user = localStorage.getItem("user");
+  const token = localStorage.getItem("token");
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(`${apiUrl}/posts/${id}/comment`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ content: message }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Comment posted successfully:", data);
+      } else {
+        console.error("comment failed:", response.statusText);
+      }
+    } catch (error) {
+      console.error("Network error:", error);
+    }
+  };
 
   return (
     <article className="bg-stone-800 p-6 rounded-xl shadow">
+      {user ? <h2>welcome back {user}</h2> : null}
+
       <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
       <p className="mb-6">{post.content}</p>
 
@@ -24,14 +54,21 @@ export default function PostDetail() {
       </div>
 
       <section>
-        <h2 className="text-xl font-semibold mb-2">Comments</h2>
+        <div>
+          {post.comments.length == 0 ? (
+            <h2 className="text-xl font-semibold mb-2">No comments yet!</h2>
+          ) : (
+            <h2 className="text-xl font-semibold mb-2">Comments</h2>
+          )}
+        </div>
+
         <ul className="space-y-2">
           {post.comments?.map((c) => (
             <li key={c.id} className="bg-stone-700 p-2 rounded">
               <p className="text-stone-200">
                 Posted {new Date(c.date).toLocaleDateString()}
               </p>
-              <p className="text-stone-200">By: {c.userId}</p>
+              <p className="text-stone-200">By: {c.user.name}</p>
               <p className="text-stone-200">{c.content}</p>
               <div className="flex gap-2 mt-1">
                 <button className="text-sm text-blue-400 hover:underline">
@@ -43,6 +80,15 @@ export default function PostDetail() {
               </div>
             </li>
           ))}
+          <form onSubmit={handleSubmit}>
+            <textarea
+              className="bg-white"
+              name="text"
+              id="text"
+              onChange={(e) => setMessage(e.target.value)}
+            ></textarea>
+            <button type="submit">submit message</button>
+          </form>
         </ul>
       </section>
     </article>

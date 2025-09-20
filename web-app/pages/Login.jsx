@@ -7,6 +7,7 @@ function LoginForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     try {
       const response = await fetch(`${apiUrl}/login`, {
         method: "POST",
@@ -19,6 +20,8 @@ function LoginForm() {
       if (response.ok) {
         const data = await response.json();
         console.log("Login successful:", data);
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", data.user.name);
       } else {
         console.error("Login failed:", response.statusText);
       }

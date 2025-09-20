@@ -6,7 +6,9 @@ async function findPost(id) {
       id: id,
     },
     include: {
-      comments: true,
+      comments: {
+        include: { user: true },
+      },
     },
   });
   console.log(post);

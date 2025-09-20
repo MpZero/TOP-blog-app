@@ -35,11 +35,12 @@ router.get("/example1", (req, res) => {
   res.json({ message: "This route is UNprotected", user: req.user });
 });
 
-// router.use(passport.authenticate("jwt", { session: false }));
-
 router.get("/", getPosts);
 router.post("/posts", postPosts);
 router.get("/posts/:id", getPostInfo);
+
+router.use(passport.authenticate("jwt", { session: false }));
+
 router.post("/posts/:id/update", updatePostInfo);
 router.post("/posts/:id/delete", deletePost);
 
