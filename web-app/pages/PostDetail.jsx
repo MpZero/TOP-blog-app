@@ -18,7 +18,7 @@ export default function PostDetail() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${apiUrl}/posts/${id}/comment`, {
+      const response = await fetch(`${apiUrl}/posts/${id}/comment/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -38,11 +38,26 @@ export default function PostDetail() {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (cid) => {
     try {
-      console.log(id);
+      const response = await fetch(
+        `${apiUrl}/posts/${id}/comment/${cid}/delete`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Comment deleted successfully:", data);
+      } else {
+        console.error("Failed to delete comment:", response.statusText);
+      }
     } catch (error) {
-      console.log(error);
+      console.error("Network error:", error);
     }
   };
 

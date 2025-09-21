@@ -65,7 +65,7 @@ async function updateComment(req, res) {
 }
 async function deleteComment(req, res) {
   try {
-    const commentId = Number(req.params.id);
+    const commentId = Number(req.params.cid);
     console.log(commentId);
 
     if (!commentId || isNaN(commentId) || commentId <= 0) {
