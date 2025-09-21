@@ -11,7 +11,8 @@ export default function PostDetail() {
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
 
-  const user = localStorage.getItem("user");
+  const username = localStorage.getItem("username");
+  const userId = localStorage.getItem("userId");
   const token = localStorage.getItem("token");
 
   const handleSubmit = async (event) => {
@@ -37,9 +38,17 @@ export default function PostDetail() {
     }
   };
 
+  const handleDelete = (id) => {
+    try {
+      console.log(id);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <article className="bg-stone-800 p-6 rounded-xl shadow">
-      {user ? <h2>welcome back {user}</h2> : null}
+      {username ? <h2>welcome back {username}</h2> : null}
 
       <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
       <p className="mb-6">{post.content}</p>
@@ -70,14 +79,19 @@ export default function PostDetail() {
               </p>
               <p className="text-stone-200">By: {c.user.name}</p>
               <p className="text-stone-200">{c.content}</p>
-              <div className="flex gap-2 mt-1">
-                <button className="text-sm text-blue-400 hover:underline">
-                  Edit
-                </button>
-                <button className="text-sm text-red-400 hover:underline">
-                  Delete
-                </button>
-              </div>
+              {userId == c.user.id ? (
+                <div className="flex gap-2 mt-1">
+                  <button className="text-sm text-blue-400 hover:underline">
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(c.id)}
+                    className="text-sm text-red-400 hover:underline"
+                  >
+                    Delete
+                  </button>
+                </div>
+              ) : null}
             </li>
           ))}
           <form onSubmit={handleSubmit}>

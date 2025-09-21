@@ -21,7 +21,8 @@ function LoginForm() {
         const data = await response.json();
         console.log("Login successful:", data);
         localStorage.setItem("token", data.token);
-        localStorage.setItem("user", data.user.name);
+        localStorage.setItem("username", data.user.name);
+        localStorage.setItem("userId", data.user.id);
       } else {
         console.error("Login failed:", response.statusText);
       }

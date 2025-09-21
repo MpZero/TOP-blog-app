@@ -20,46 +20,28 @@ const {
   deleteComment,
 } = require("../controllers/commentController");
 
-// router.get("/", (req, res) => {
-//   res.json("Hello world");
-// });
 router.get("/health", (req, res) => {
   res.json({ ok: true, message: "Hello world" });
 });
 
+// Public
+router.get("/", getPosts);
+router.get("/posts/:id", getPostInfo);
 router.post("/register", postRegister);
-
 router.post("/login", postLogin);
 
-router.get("/example1", (req, res) => {
-  res.json({ message: "This route is UNprotected", user: req.user });
-});
-
-router.get("/", getPosts);
-router.post("/posts", postPosts);
-router.get("/posts/:id", getPostInfo);
-
-router.use(passport.authenticate("jwt", { session: false }));
-
+// Admin
+router.post("/posts/create", postPosts);
 router.post("/posts/:id/update", updatePostInfo);
 router.post("/posts/:id/delete", deletePost);
 
-router.post("/posts/:id/comment", postComment);
-router.post("/posts/:id/comment/update", updateComment);
-router.post("/posts/:id/comment/delete", deleteComment);
+// Logged user
+router.use(passport.authenticate("jwt", { session: false }));
+
+router.post("/posts/:id/comment/create", postComment);
+router.post("/posts/:id/comment/:cid/update", updateComment);
+router.post("/posts/:id/comment/:cid/delete", deleteComment);
 
 router.post("/logout", postLogout);
-
-router.get("/protectedGet", (req, res) => {
-  res.json({
-    message: "This GET route is protected",
-    user: req.user,
-    reqbody,
-  });
-});
-
-router.post("/protectedPost", (req, res) => {
-  res.json({ message: "Protected POST route!!", user: req.user });
-});
 
 module.exports = router;

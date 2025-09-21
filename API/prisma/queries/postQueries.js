@@ -7,7 +7,14 @@ async function findPost(id) {
     },
     include: {
       comments: {
-        include: { user: true },
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+        },
       },
     },
   });
