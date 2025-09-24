@@ -37,7 +37,7 @@ async function postComment(req, res) {
 async function updateComment(req, res) {
   try {
     const content = req.body.content;
-    const commentId = Number(req.params.id);
+    const commentId = Number(req.params.cid);
     console.log(`content: `, content, `commentId:`, commentId);
 
     if (!commentId || isNaN(commentId) || commentId <= 0) {

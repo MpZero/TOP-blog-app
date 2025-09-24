@@ -7,6 +7,8 @@ export default function PostDetail() {
   const { id } = useParams();
   const { data: post, loading } = useFetchPosts(id);
   const [message, setMessage] = useState("");
+  const [editCommentId, setEditCommentId] = useState(null);
+  const [editContent, setEditContent] = useState("");
 
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
@@ -32,6 +34,32 @@ export default function PostDetail() {
         console.log("Comment posted successfully:", data);
       } else {
         console.error("comment failed:", response.statusText);
+      }
+    } catch (error) {
+      console.error("Network error:", error);
+    }
+  };
+
+  const handleUpdate = async (cid) => {
+    try {
+      const response = await fetch(
+        `${apiUrl}/posts/${id}/comment/${cid}/update`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ content: editContent }),
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Comment updated successfully:", data);
+        setEditCommentId(null);
+      } else {
+        console.log("Failed to update comment", response.statusText);
       }
     } catch (error) {
       console.error("Network error:", error);
@@ -87,28 +115,58 @@ export default function PostDetail() {
         </div>
 
         <ul className="space-y-2">
-          {post.comments?.map((c) => (
-            <li key={c.id} className="bg-stone-700 p-2 rounded">
-              <p className="text-stone-200">
-                Posted {new Date(c.date).toLocaleDateString()}
-              </p>
-              <p className="text-stone-200">By: {c.user.name}</p>
-              <p className="text-stone-200">{c.content}</p>
-              {userId == c.user.id ? (
-                <div className="flex gap-2 mt-1">
-                  <button className="text-sm text-blue-400 hover:underline">
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleDelete(c.id)}
-                    className="text-sm text-red-400 hover:underline"
-                  >
-                    Delete
-                  </button>
-                </div>
-              ) : null}
-            </li>
-          ))}
+          {post.comments?.map((c) => {
+            const isOwner = userId == c.user.id;
+            const isEditing = editCommentId === c.id;
+            return (
+              <li key={c.id} className="bg-stone-700 p-2 rounded">
+                <p className="text-stone-200">
+                  Posted {new Date(c.date).toLocaleDateString()}
+                </p>
+                <p className="text-stone-200">By: {c.user.name}</p>
+
+                {isEditing ? (
+                  <textarea
+                    className="w-full bg-white text-black p-1 rounded"
+                    value={editContent}
+                    onChange={(e) => setEditContent(e.target.value)}
+                  />
+                ) : (
+                  <p className="text-stone-200">{c.content}</p>
+                )}
+
+                {isOwner && (
+                  <div className="flex gap-2 mt-1">
+                    {isEditing ? (
+                      <button
+                        onClick={() => handleUpdate(c.id)}
+                        className="text-sm text-green-400 hover:underline"
+                      >
+                        Save
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          setEditCommentId(c.id);
+                          setEditContent(c.content);
+                        }}
+                        className="text-sm text-blue-400 hover:underline"
+                      >
+                        Edit
+                      </button>
+                    )}
+
+                    <button
+                      onClick={() => handleDelete(c.id)}
+                      className="text-sm text-red-400 hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
           <form onSubmit={handleSubmit}>
             <textarea
               className="bg-white"
