@@ -27,15 +27,17 @@ async function findPosts() {
   console.log(post);
   return post;
 }
-async function createPost(id, title, content) {
+async function createPost(title, content) {
+  console.log(`createPost`, title, content);
+
   const post = await prisma.post.create({
     data: {
-      authorId: id,
+      authorId: 25,
       title: title,
       content: content,
     },
   });
-  console.log(post);
+  console.log(`created post!`, post);
   return post;
 }
 async function deletePostQuery(id) {

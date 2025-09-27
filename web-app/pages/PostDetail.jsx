@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router";
+import parse from "html-react-parser";
 import useFetchPosts from "../src/hooks/useFetchPosts";
 
 export default function PostDetail() {
@@ -13,7 +14,7 @@ export default function PostDetail() {
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
 
-  const username = localStorage.getItem("username");
+  // const username = localStorage.getItem("username");
   const userId = localStorage.getItem("userId");
   const token = localStorage.getItem("token");
 
@@ -91,10 +92,8 @@ export default function PostDetail() {
 
   return (
     <article className="bg-stone-800 p-6 rounded-xl shadow">
-      {username ? <h2>welcome back {username}</h2> : null}
-
       <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
-      <p className="mb-6">{post.content}</p>
+      {parse(post.content)}
 
       <div className="flex gap-2 mb-6">
         <button className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-500">

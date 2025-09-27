@@ -42,11 +42,12 @@ async function getPostInfo(req, res) {
 
 async function postPosts(req, res) {
   try {
-    const { title, content } = req.body;
-    const { id } = req.user;
-    if (title && content && id) {
-      const post = await createPost(id, title, content);
-      console.log(post);
+    const title = req.body.title;
+    const content = req.body.content;
+    console.log(`postPosts title`, title, `content`, content);
+    if (title && content) {
+      const post = await createPost(title, content);
+      //   console.log(post);
       res.status(201).json({
         message: "Post created succesfully.",
         post: post,

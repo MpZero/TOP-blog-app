@@ -4,6 +4,12 @@ import useFetchPosts from "../src/hooks/useFetchPosts";
 export default function Home() {
   const { data: posts, loading } = useFetchPosts();
 
+  function stripHtmlTags(htmlString) {
+    if (!htmlString || typeof htmlString !== "string") {
+      return "";
+    }
+    return htmlString.replace(/(<([^>]+)>)/gi, "");
+  }
   if (loading) return <p>Loading...</p>;
   // console.log(`Home posts`, posts);
   // console.log(`posts length`, !posts?.length);
@@ -22,7 +28,9 @@ export default function Home() {
             Published {new Date(post.date).toLocaleDateString()}
           </p>
 
-          <p className="text-stone-300 mb-4 line-clamp-3">{post.content}</p>
+          <p className="text-stone-300 mb-4 line-clamp-3">
+            {stripHtmlTags(post.content)}
+          </p>
           <div className="flex gap-2">
             <Link
               to={`/posts/${post.id}`}
