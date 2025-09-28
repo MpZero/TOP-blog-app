@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router";
+import { redirect, useParams } from "react-router";
 import parse from "html-react-parser";
 import useFetchPosts from "../src/hooks/useFetchPosts";
 
@@ -67,7 +67,28 @@ export default function PostDetail() {
     }
   };
 
-  const handleDelete = async (cid) => {
+  const handleDeletePost = async (id) => {
+    console.log(`delete post `, id);
+
+    try {
+      const response = await fetch(`${apiUrl}/posts/${id}/delete`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.ok) {
+        redirect("/");
+      } else {
+        console.error("Failed to delete post:", response.statusText);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleDeleteComment = async (cid) => {
     try {
       const response = await fetch(
         `${apiUrl}/posts/${id}/comment/${cid}/delete`,
@@ -99,7 +120,12 @@ export default function PostDetail() {
         <button className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-500">
           Edit
         </button>
-        <button className="px-3 py-1 bg-red-600 rounded hover:bg-red-500">
+        <button
+          onClick={() => {
+            handleDeletePost(post.id);
+          }}
+          className="px-3 py-1 bg-red-600 rounded hover:bg-red-500"
+        >
           Delete
         </button>
       </div>
@@ -156,7 +182,7 @@ export default function PostDetail() {
                     )}
 
                     <button
-                      onClick={() => handleDelete(c.id)}
+                      onClick={() => handleDeleteComment(c.id)}
                       className="text-sm text-red-400 hover:underline"
                     >
                       Delete

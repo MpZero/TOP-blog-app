@@ -18,6 +18,13 @@ export default function Home() {
 
   return (
     <div className="grid gap-4">
+      <a
+        href="http://localhost:5174/posts/create"
+        className="p-4 bg-blue-500 hover:text-emerald-400"
+      >
+        Create post
+      </a>
+      ;
       {posts.map((post) => (
         <article
           key={post.id}
