@@ -21,7 +21,7 @@ export default function PostDetail() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${apiUrl}/posts/${id}/comment/create`, {
+      const response = await fetch(`${apiUrl}/posts/${id}/comment`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,17 +43,14 @@ export default function PostDetail() {
 
   const handleUpdateComment = async (cid) => {
     try {
-      const response = await fetch(
-        `${apiUrl}/posts/${id}/comment/${cid}/update`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ content: editContent }),
-        }
-      );
+      const response = await fetch(`${apiUrl}/posts/${id}/comment/${cid}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ content: editContent }),
+      });
 
       if (response.ok) {
         const data = await response.json();
@@ -71,8 +68,8 @@ export default function PostDetail() {
     console.log(`delete post `, id);
 
     try {
-      const response = await fetch(`${apiUrl}/posts/${id}/delete`, {
-        method: "POST",
+      const response = await fetch(`${apiUrl}/posts/${id}`, {
+        method: "DELETE",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
@@ -90,16 +87,13 @@ export default function PostDetail() {
 
   const handleDeleteComment = async (cid) => {
     try {
-      const response = await fetch(
-        `${apiUrl}/posts/${id}/comment/${cid}/delete`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${apiUrl}/posts/${id}/comment/${cid}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
       if (response.ok) {
         const data = await response.json();
         console.log("Comment deleted successfully:", data);
@@ -119,7 +113,7 @@ export default function PostDetail() {
       <div className="flex gap-2 mb-6">
         <a
           className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-500"
-          href={`http://localhost:5174/posts/${post.id}/update`}
+          href={`http://localhost:5174/posts/${post.id}`}
         >
           {" "}
           Update
@@ -198,7 +192,7 @@ export default function PostDetail() {
           })}
           <form onSubmit={handleSubmit}>
             <textarea
-              className="bg-white"
+              className="bg-white text-black"
               name="text"
               id="text"
               onChange={(e) => setMessage(e.target.value)}

@@ -31,16 +31,16 @@ router.post("/register", postRegister);
 router.post("/login", postLogin);
 
 // Admin
-router.post("/posts/create", postPosts);
-router.post("/posts/:id/update", updatePostInfo);
-router.post("/posts/:id/delete", deletePost);
+router.post("/posts", postPosts);
+router.patch("/posts/:id", updatePostInfo);
+router.delete("/posts/:id", deletePost);
 
 // Logged user
 router.use(passport.authenticate("jwt", { session: false }));
 
-router.post("/posts/:id/comment/create", postComment);
-router.post("/posts/:id/comment/:cid/update", updateComment);
-router.post("/posts/:id/comment/:cid/delete", deleteComment);
+router.post("/posts/:id/comment", postComment);
+router.patch("/posts/:id/comment/:cid", updateComment);
+router.delete("/posts/:id/comment/:cid/", deleteComment);
 
 router.post("/logout", postLogout);
 

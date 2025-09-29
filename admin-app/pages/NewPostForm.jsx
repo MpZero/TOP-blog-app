@@ -12,7 +12,7 @@ export default function NewPostForm() {
     console.log(JSON.stringify({ title, content }));
 
     try {
-      const response = await fetch(`${apiUrl}/posts/create`, {
+      const response = await fetch(`${apiUrl}/posts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -33,8 +33,8 @@ export default function EditPostForm() {
   const handlePost = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${apiUrl}/posts/${id}/update`, {
-        method: "POST",
+      const response = await fetch(`${apiUrl}/posts/${id}`, {
+        method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
