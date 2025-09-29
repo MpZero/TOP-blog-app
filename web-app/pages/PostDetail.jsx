@@ -41,7 +41,7 @@ export default function PostDetail() {
     }
   };
 
-  const handleUpdate = async (cid) => {
+  const handleUpdateComment = async (cid) => {
     try {
       const response = await fetch(
         `${apiUrl}/posts/${id}/comment/${cid}/update`,
@@ -117,9 +117,13 @@ export default function PostDetail() {
       {parse(post.content)}
 
       <div className="flex gap-2 mb-6">
-        <button className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-500">
-          Edit
-        </button>
+        <a
+          className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-500"
+          href={`http://localhost:5174/posts/${post.id}/update`}
+        >
+          {" "}
+          Update
+        </a>
         <button
           onClick={() => {
             handleDeletePost(post.id);
@@ -164,7 +168,7 @@ export default function PostDetail() {
                   <div className="flex gap-2 mt-1">
                     {isEditing ? (
                       <button
-                        onClick={() => handleUpdate(c.id)}
+                        onClick={() => handleUpdateComment(c.id)}
                         className="text-sm text-green-400 hover:underline"
                       >
                         Save
