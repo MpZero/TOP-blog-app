@@ -3,6 +3,10 @@ import useFetchPosts from "../src/hooks/useFetchPosts";
 
 export default function Home() {
   const { data: posts, loading } = useFetchPosts();
+  const role = localStorage.getItem("role");
+  console.log(role);
+
+  console.log(posts);
 
   function stripHtmlTags(htmlString) {
     if (!htmlString || typeof htmlString !== "string") {
@@ -11,20 +15,21 @@ export default function Home() {
     return htmlString.replace(/(<([^>]+)>)/gi, "");
   }
   if (loading) return <p>Loading...</p>;
-  // console.log(`Home posts`, posts);
-  // console.log(`posts length`, !posts?.length);
 
   if (!posts?.length) return <p>No posts yet.</p>;
 
   return (
     <div className="grid gap-4">
-      <a
-        href="http://localhost:5174/posts"
-        className="p-4 bg-blue-500 hover:text-emerald-400"
-      >
-        Create post
-      </a>
-      ;
+      {role === "admin" ? (
+        <>
+          <a
+            href="http://localhost:5174/posts/new"
+            className="p-4 bg-blue-500 hover:text-emerald-400"
+          >
+            Create post
+          </a>
+        </>
+      ) : null}
       {posts.map((post) => (
         <article
           key={post.id}

@@ -14,15 +14,17 @@ function LoginForm() {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({ username, password }),
       });
 
       if (response.ok) {
         const data = await response.json();
-        console.log("Login successful:", data);
+        console.log("Login successful web-app:", data);
         localStorage.setItem("token", data.token);
         localStorage.setItem("username", data.user.name);
         localStorage.setItem("userId", data.user.id);
+        localStorage.setItem("role", data.user.role);
       } else {
         console.error("Login failed:", response.statusText);
       }

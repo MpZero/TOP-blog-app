@@ -87,9 +87,20 @@ const handleDeletePost = async (id) => {
   }
 };
 
+const handleLogout = async () => {
+  try {
+    cookieStore.delete("token");
+    localStorage.clear();
+    console.log(`localStorage cleared`); // WORKS
+  } catch (err) {
+    console.error("Logout failed:", err);
+  }
+};
+
 export {
   handlePostComment,
   handleUpdateComment,
   handleDeleteComment,
   handleDeletePost,
+  handleLogout,
 };

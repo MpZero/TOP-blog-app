@@ -1,9 +1,11 @@
-import NewPostForm from "../pages/NewPostForm";
-import EditPostForm from "../pages/EditPostForm";
+import NewPost from "../pages/NewPost";
+import EditPost from "../pages/EditPost";
+import Login from "../pages/Login";
 
 const routes = [
-  { path: "posts", element: <NewPostForm /> },
-  { path: "posts/:id", element: <EditPostForm /> },
+  { path: "login", element: <Login /> },
+  { path: "posts/new", element: <NewPost /> },
+  { path: "posts/:id", element: <EditPost /> },
 ];
 
 export default routes;

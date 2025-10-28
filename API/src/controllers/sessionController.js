@@ -41,9 +41,17 @@ async function postLogin(req, res) {
 
     const token = generateJwtToken(user);
 
-    res.status(201).json({
-      message: "User logged succesfully",
-      user,
+    res.cookie("token", token, {
+      // httpOnly: true, //turn off to read cookies with js-cookie
+      secure: false,
+      sameSite: "lax",
+      maxAge: 10 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
+    res.status(200).json({
+      message: "User logged successfully",
+      user: { id: user.id, name: user.name, role: user.role },
       token,
     });
   } catch (error) {
@@ -52,7 +60,7 @@ async function postLogin(req, res) {
   }
 }
 
-function postLogout(req, res) {
-  res.json({ message: "user logged out" });
-}
-module.exports = { postRegister, postLogin, postLogout };
+// async function postLogout(req, res) {
+//   console.log(`cookie destroyed doe`);
+// }
+module.exports = { postRegister, postLogin };

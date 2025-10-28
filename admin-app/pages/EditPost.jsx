@@ -4,7 +4,7 @@ import TinyMCE from "../tinyMCE/TinyMCE";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-export default function EditPostForm() {
+export default function EditPost() {
   const token = localStorage.getItem("token");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -39,6 +39,7 @@ export default function EditPostForm() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
+        credentials: "include",
         body: JSON.stringify({ title, content }),
       });
 

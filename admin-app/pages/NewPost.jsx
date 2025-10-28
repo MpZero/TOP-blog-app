@@ -1,16 +1,43 @@
 import { useState } from "react";
 import TinyMCE from "../tinyMCE/TinyMCE";
+import { useEffect } from "react";
 const apiUrl = import.meta.env.VITE_API_URL;
 
-export default function NewPostForm() {
-  const token = localStorage.getItem("token");
+export default function NewPost() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [token, setToken] = useState("");
+
+  useEffect(() => {
+    console.log(document.cookie);
+
+    try {
+      const getCookie = (name) => {
+        const cookies = document.cookie.split(";");
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + "=")) {
+            return cookie.substring(name.length + 1, cookie.length);
+          }
+        }
+        return null;
+      };
+
+      const readCookie = () => {
+        const token = getCookie("token");
+        setToken(token);
+        console.log("My cookie value:", token);
+      };
+
+      readCookie();
+    } catch (error) {
+      console.log(error);
+    }
+    console.log(`Bearer ${token}`);
+  }, [token]);
 
   const handlePost = async (e) => {
     e.preventDefault();
-    console.log(JSON.stringify({ title, content }));
-
     try {
       const response = await fetch(`${apiUrl}/posts`, {
         method: "POST",
@@ -18,8 +45,10 @@ export default function NewPostForm() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
+        credentials: "include",
         body: JSON.stringify({ title, content }),
       });
+      console.log(`response`, response);
 
       if (response.ok) {
         const data = await response.json();
