@@ -24,6 +24,17 @@ router.get("/health", (req, res) => {
   res.json({ ok: true, message: "Hello world" });
 });
 
+function isAdmin(req, res, next) {
+  try {
+    if (req.user.role === "admin") {
+      console.log("user is admin");
+    }
+  } catch (error) {
+    console.log("user is not admin");
+  }
+  next();
+}
+
 // Public
 router.get("/", getPosts);
 router.get("/posts/:id", getPostInfo);
@@ -32,9 +43,9 @@ router.post("/login", postLogin);
 
 router.use(passport.authenticate("jwt", { session: false }));
 // Admin
-router.post("/posts", postPosts);
-router.patch("/posts/:id", updatePostInfo);
-router.delete("/posts/:id", deletePost);
+router.post("/posts/new", isAdmin, postPosts);
+router.patch("/posts/:id", isAdmin, updatePostInfo);
+router.delete("/posts/:id", isAdmin, deletePost);
 
 // Logged user
 router.post("/posts/:id/comment", postComment);

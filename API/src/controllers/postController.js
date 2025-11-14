@@ -41,6 +41,8 @@ async function getPostInfo(req, res) {
 }
 
 async function postPosts(req, res) {
+  console.log(`postposts`);
+
   const authorId = req.user.id;
 
   try {
@@ -83,6 +85,8 @@ async function deletePost(req, res) {
   }
 }
 async function updatePostInfo(req, res) {
+  console.log(`updatepostinfo`);
+
   try {
     const postId = Number(req.params.id);
     if (!postId) {
@@ -121,6 +125,3 @@ module.exports = {
   deletePost,
   updatePostInfo,
 };
-// getPostInfo,
-// updatePostInfo,
-// deletePost,

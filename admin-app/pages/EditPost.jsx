@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import TinyMCE from "../tinyMCE/TinyMCE";
+import { readCookie } from "../src/helpers/getCookie";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function EditPost() {
-  const token = localStorage.getItem("token");
+  const [token, setToken] = useState("");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
@@ -30,8 +31,10 @@ export default function EditPost() {
       });
   }, [id]);
 
-  const handlePost = async (e) => {
+  const editPost = async (e) => {
     e.preventDefault();
+    setToken(await readCookie());
+
     try {
       const response = await fetch(`${apiUrl}/posts/${id}`, {
         method: "PATCH",
@@ -57,15 +60,18 @@ export default function EditPost() {
   if (loading) return <p>Loading...</p>;
 
   return (
-    <form onSubmit={handlePost}>
+    <form onSubmit={editPost}>
+      <label htmlFor="title">Title</label>
       <input
         type="text"
         placeholder="Post title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="mb-2 p-2 w-full border rounded text-black"
+        id="title"
+        className="mb-2 p-2 w-full border rounded bg-white text-black"
         required
       />
+      <label htmlFor="content">Content</label>
       <TinyMCE content={content} onChange={setContent} />
       <button
         className="mt-2 px-4 py-1 bg-green-500 rounded hover:bg-green-600"

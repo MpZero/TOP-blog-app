@@ -1,45 +1,19 @@
 import { useState } from "react";
 import TinyMCE from "../tinyMCE/TinyMCE";
-import { useEffect } from "react";
 const apiUrl = import.meta.env.VITE_API_URL;
+import { readCookie } from "../src/helpers/getCookie";
 
 export default function NewPost() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [token, setToken] = useState("");
 
-  useEffect(() => {
-    console.log(document.cookie);
-
-    try {
-      const getCookie = (name) => {
-        const cookies = document.cookie.split(";");
-        for (let i = 0; i < cookies.length; i++) {
-          let cookie = cookies[i].trim();
-          if (cookie.startsWith(name + "=")) {
-            return cookie.substring(name.length + 1, cookie.length);
-          }
-        }
-        return null;
-      };
-
-      const readCookie = () => {
-        const token = getCookie("token");
-        setToken(token);
-        console.log("My cookie value:", token);
-      };
-
-      readCookie();
-    } catch (error) {
-      console.log(error);
-    }
-    console.log(`Bearer ${token}`);
-  }, [token]);
-
   const handlePost = async (e) => {
     e.preventDefault();
+    setToken(await readCookie());
+
     try {
-      const response = await fetch(`${apiUrl}/posts`, {
+      const response = await fetch(`${apiUrl}/posts/new`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -70,7 +44,7 @@ export default function NewPost() {
         placeholder="Post title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="mb-2 p-2 w-full border rounded text-black"
+        className="mb-2 p-2 w-full border rounded bg-white text-black"
         required
       />
       <TinyMCE content={content} onChange={setContent} />
