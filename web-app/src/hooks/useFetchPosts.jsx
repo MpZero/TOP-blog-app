@@ -22,5 +22,5 @@ export default function useFetchPosts(id) {
       });
   }, [apiUrl, id]);
 
-  return { data, loading };
+  return { data, setData, loading };
 }

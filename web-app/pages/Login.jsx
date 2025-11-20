@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
-  const handleSubmit = async (event) => {
+  const navigate = useNavigate();
+  const handleLogin = async (event) => {
     event.preventDefault();
 
     try {
@@ -25,6 +26,7 @@ function LoginForm() {
         localStorage.setItem("username", data.user.name);
         localStorage.setItem("userId", data.user.id);
         localStorage.setItem("role", data.user.role);
+        navigate("/");
       } else {
         console.error("Login failed:", response.statusText);
       }
@@ -36,7 +38,7 @@ function LoginForm() {
   return (
     <div className="max-w-sm mx-auto bg-stone-800 p-6 rounded-xl">
       <h1 className="text-2xl mb-4">Login</h1>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleLogin}>
         <div>
           <label htmlFor="username">Username:</label>
           <input

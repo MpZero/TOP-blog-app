@@ -1,8 +1,7 @@
 const apiUrl = import.meta.env.VITE_API_URL;
 const token = localStorage.getItem("token");
 
-const handlePostComment = async (event, message, id) => {
-  event.preventDefault();
+const postComment = async (message, id) => {
   try {
     const response = await fetch(`${apiUrl}/posts/${id}/comment`, {
       method: "POST",
@@ -15,7 +14,8 @@ const handlePostComment = async (event, message, id) => {
 
     if (response.ok) {
       const data = await response.json();
-      console.log("Comment posted successfully:", data);
+      console.log("Comment posted successfully API:", data);
+      return data;
     } else {
       console.error("comment failed:", response.statusText);
     }
@@ -24,7 +24,7 @@ const handlePostComment = async (event, message, id) => {
   }
 };
 
-const handleUpdateComment = async (updateComment, cid, id) => {
+const updateComment = async (newComment, cid, id) => {
   try {
     const response = await fetch(`${apiUrl}/posts/${id}/comment/${cid}`, {
       method: "PATCH",
@@ -32,12 +32,13 @@ const handleUpdateComment = async (updateComment, cid, id) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ content: updateComment }),
+      body: JSON.stringify({ content: newComment }),
     });
 
     if (response.ok) {
       const data = await response.json();
       console.log("Comment updated successfully:", data);
+      return data;
     } else {
       console.log("Failed to update comment", response.statusText);
     }
@@ -79,6 +80,7 @@ const handleDeletePost = async (id) => {
     });
     if (response.ok) {
       console.log("Post deleted");
+      window.location.href = "http://localhost:5173";
     } else {
       console.error("Failed to delete post:", response.statusText);
     }
@@ -87,7 +89,7 @@ const handleDeletePost = async (id) => {
   }
 };
 
-const handleLogout = async () => {
+const logout = async () => {
   try {
     cookieStore.delete("token");
     localStorage.clear();
@@ -98,9 +100,9 @@ const handleLogout = async () => {
 };
 
 export {
-  handlePostComment,
-  handleUpdateComment,
+  postComment,
+  updateComment,
   handleDeleteComment,
   handleDeletePost,
-  handleLogout,
+  logout,
 };

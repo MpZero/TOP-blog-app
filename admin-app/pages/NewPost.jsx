@@ -29,6 +29,7 @@ export default function NewPost() {
         console.log("post created successfully:", data);
         setTitle("");
         setContent("");
+        window.location.href = "http://localhost:5173";
       } else {
         console.error("post failed:", response.statusText);
       }

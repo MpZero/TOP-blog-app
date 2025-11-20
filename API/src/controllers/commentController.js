@@ -22,10 +22,10 @@ async function postComment(req, res) {
     }
 
     const comment = await createComment(content, userId, postId);
-    // console.log(`Comment returned: `, comment);
+    console.log(`CommentController: `, comment);
 
     res.status(200).json({
-      message: `Posted comment: ${comment.content}`,
+      comment,
     });
   } catch (error) {
     console.error("Error posting comment:", error);
@@ -50,11 +50,10 @@ async function updateComment(req, res) {
         .json({ message: "No data provided to update comment." });
     }
 
-    const newComment = await updateCommentQuery(content.trim(), commentId);
-    // console.log(newComment);
+    const comment = await updateCommentQuery(content.trim(), commentId);
 
     res.status(200).json({
-      message: `Update successful! New comment: ${newComment.content}`,
+      comment,
     });
   } catch (error) {
     console.error("Error updating comment:", error);

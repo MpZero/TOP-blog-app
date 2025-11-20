@@ -49,6 +49,7 @@ export default function EditPost() {
       if (response.ok) {
         const data = await response.json();
         console.log("Post updated successfully:", data);
+        window.location.href = `http://localhost:5173/posts/${id}`;
       } else {
         console.error("Update failed:", response.statusText);
       }

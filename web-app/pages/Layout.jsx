@@ -1,7 +1,18 @@
 import { Link, Outlet } from "react-router";
-import { handleLogout } from "../src/api/api";
+import { logout } from "../src/api/api";
+import { useNavigate } from "react-router";
 
 export default function Layout() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    try {
+      logout();
+      navigate("/login");
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className="bg-stone-900 text-stone-100">
       <header className="bg-stone-800 shadow p-4 flex justify-between items-center">

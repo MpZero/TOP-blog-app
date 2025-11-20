@@ -3,24 +3,84 @@ import { useParams } from "react-router";
 import parse from "html-react-parser";
 import useFetchPosts from "../src/hooks/useFetchPosts";
 import {
-  handlePostComment,
+  postComment,
   handleDeleteComment,
   handleDeletePost,
-  handleUpdateComment,
+  updateComment,
 } from "../src/api/api";
 
 export default function PostDetail() {
   const { id } = useParams();
-  const { data: post, loading } = useFetchPosts(id);
+  const { data: post, setData: setPost, loading } = useFetchPosts(id);
   const [message, setMessage] = useState("");
   const [updateCommentId, setUpdateCommentId] = useState(null);
-  const [updateComment, setUpdateComment] = useState("");
+  const [updatedComment, setUpdatedComment] = useState("");
+  const currentUserId = localStorage.getItem("userId");
+  const currentUserName = localStorage.getItem("username");
+
+  const handlePostComment = async (event, message, id) => {
+    event.preventDefault();
+    const newComment = await postComment(message, id);
+
+    const commentWithUser = {
+      ...newComment.comment,
+      user: {
+        id: currentUserId,
+        name: currentUserName,
+      },
+    };
+
+    if (post && setPost) {
+      setPost({
+        ...post,
+        comments: [...post.comments, commentWithUser],
+      });
+      setMessage("");
+    }
+  };
+
+  const handleUpdateComment = async (
+    event,
+    updatedComment,
+    commentId,
+    postId
+  ) => {
+    event.preventDefault();
+
+    const editedComment = await updateComment(
+      updatedComment,
+      commentId,
+      postId
+    );
+
+    const comment = {
+      ...editedComment.comment,
+      user: {
+        id: currentUserId,
+        name: currentUserName,
+      },
+    };
+
+    const updatedArray = await post.comments.map((item) => {
+      if (item.id === comment.id) {
+        return comment;
+      }
+      return item;
+    });
+
+    if (setPost) {
+      setPost({
+        ...post,
+        comments: updatedArray,
+      });
+
+      setUpdateCommentId(null);
+      setUpdatedComment("");
+    }
+  };
 
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
-
-  // const username = localStorage.getItem("username");
-  const userId = localStorage.getItem("userId");
 
   return (
     <article className="bg-stone-800 p-6 rounded-xl shadow">
@@ -56,7 +116,7 @@ export default function PostDetail() {
 
         <ul className="space-y-2">
           {post.comments?.map((c) => {
-            const isOwner = userId == c.user.id;
+            const isOwner = currentUserId == c.user.id;
             const isEditing = updateCommentId === c.id;
             return (
               <li key={c.id} className="bg-stone-700 p-2 rounded">
@@ -68,8 +128,8 @@ export default function PostDetail() {
                 {isEditing ? (
                   <textarea
                     className="w-full bg-white text-black p-1 rounded"
-                    value={updateComment}
-                    onChange={(e) => setUpdateComment(e.target.value)}
+                    value={updatedComment}
+                    onChange={(e) => setUpdatedComment(e.target.value)}
                   />
                 ) : (
                   <p className="text-stone-200">{c.content}</p>
@@ -79,8 +139,13 @@ export default function PostDetail() {
                   <div className="flex gap-2 mt-1">
                     {isEditing ? (
                       <button
-                        onClick={() =>
-                          handleUpdateComment(updateComment, c.id, post.id)
+                        onClick={(event) =>
+                          handleUpdateComment(
+                            event,
+                            updatedComment,
+                            c.id,
+                            post.id
+                          )
                         }
                         className="text-sm text-green-400 hover:underline"
                       >
@@ -90,7 +155,7 @@ export default function PostDetail() {
                       <button
                         onClick={() => {
                           setUpdateCommentId(c.id);
-                          setUpdateComment(c.content);
+                          setUpdatedComment(c.content);
                         }}
                         className="text-sm text-blue-400 hover:underline"
                       >
