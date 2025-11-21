@@ -3,6 +3,8 @@ import useFetchPosts from "../src/hooks/useFetchPosts";
 
 export default function Home() {
   const { data: posts, loading } = useFetchPosts();
+  // const posts = [];
+  // const loading = true;
   const role = localStorage.getItem("role");
   console.log(role);
 
@@ -24,7 +26,7 @@ export default function Home() {
         <>
           <a
             href="http://localhost:5174/posts/new"
-            className="p-4 bg-blue-500 hover:text-emerald-400"
+            className=" bg-blue-500 hover:bg-emerald-400 hover:-translate-y-0.5 transition-all duration-400 ease-in-out  p-4 rounded"
           >
             Create post
           </a>
@@ -46,7 +48,7 @@ export default function Home() {
           <div className="flex gap-2">
             <Link
               to={`/posts/${post.id}`}
-              className="px-3 py-1 bg-emerald-600 rounded hover:bg-emerald-500"
+              className="px-3 py-1 bg-emerald-600 rounded hover:bg-emerald-500  hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
             >
               Read more
             </Link>

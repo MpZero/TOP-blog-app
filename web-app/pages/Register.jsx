@@ -33,30 +33,34 @@ export default function Register() {
     }
   };
   return (
-    <div className="max-w-sm mx-auto bg-stone-800 p-6 rounded-xl">
-      <h1 className="text-2xl mb-4">Register</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Username:</label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            required
-            onChange={(e) => setUsername(e.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="password">Password:</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            required
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-        <button type="submit">Register</button>
+    <div className="max-w-sm mx-auto bg-stone-800 p-4 rounded-xl">
+      <h1 className="mb-4 font-bold text-xl">Register</h1>
+      <form className=" flex flex-col gap-1" onSubmit={handleSubmit}>
+        <label htmlFor="username">Username:</label>
+        <input
+          type="text"
+          id="username"
+          value={username}
+          required
+          onChange={(e) => setUsername(e.target.value)}
+          className="bg-white rounded-sm text-black p-0.5"
+        />
+
+        <label htmlFor="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          value={password}
+          required
+          onChange={(e) => setPassword(e.target.value)}
+          className="bg-white rounded-sm text-black p-0.5"
+        />
+        <button
+          type="submit"
+          className="bg-stone-600 cursor-pointer hover:bg-emerald-600 hover:-translate-y-0.5 transition-all duration-400 ease-in-out p-1 mt-1 rounded"
+        >
+          Register
+        </button>
       </form>
     </div>
   );
