@@ -16,10 +16,10 @@ export default function Layout() {
   return (
     <div className="bg-stone-900 text-stone-100 ">
       <header className="bg-stone-800 shadow p-2 flex   text-xs">
-        <Link to="/" className=" font-bold">
+        <Link to="/" className=" font-bold p-1">
           My Blog
         </Link>
-        <nav className=" flex flex-1 justify-around">
+        <nav className=" flex flex-1 justify-around items-center">
           {/* <Link to="/" className="hover:text-emerald-400">
             Posts
           </Link> */}
@@ -31,18 +31,21 @@ export default function Layout() {
           </Link>
           <button
             onClick={() => handleLogout()}
-            className="hover:text-emerald-400 cursor-pointer"
+            className="text-red-500 hover:text-red-400 cursor-pointer"
           >
             Logout
           </button>
         </nav>
       </header>
-      <main className="p-4 min-h-dvh ">
+      <main className="p-2 min-h-dvh ">
         <Outlet />
       </main>
-      <footer className="bg-stone-800 text-center p-2 text-xs sticky bottom-0 ">
+      <footer className="bg-stone-800 text-center p-2 text-xs sticky bottom-0 border-t-2 border-stone-700 ">
         © {new Date().getFullYear()} Coded by
-        <a href="https://github.com/MpZero" className="hover:text-emerald-500">
+        <a
+          href="https://github.com/MpZero"
+          className="text-emerald-500 hover:text-emerald-300"
+        >
           {" "}
           Gonzalo Gomez
         </a>
