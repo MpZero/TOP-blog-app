@@ -70,7 +70,12 @@ async function deleteComment(req, res) {
     if (!commentId || isNaN(commentId) || commentId <= 0) {
       return res.status(400).json({ message: "Invalid Post ID." });
     }
-    await deletecommentQuery(commentId);
+    const comment = await deletecommentQuery(commentId);
+    // console.log(`commentcontroller`, comment);
+
+    res.status(200).json({
+      comment,
+    });
   } catch (error) {
     console.error("Error deleting comment:", error);
     res.status(500).json({

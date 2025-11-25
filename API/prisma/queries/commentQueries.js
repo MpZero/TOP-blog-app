@@ -29,7 +29,8 @@ async function deletecommentQuery(id) {
       id: id,
     },
   });
-  console.log(`succesfuly deleted comment ID ${id}`, comment);
+  // console.log(`succesfuly deleted comment ID ${id}`, comment);
+  return comment;
 }
 
 module.exports = { createComment, updateCommentQuery, deletecommentQuery };

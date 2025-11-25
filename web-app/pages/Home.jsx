@@ -22,7 +22,7 @@ export default function Home() {
     return <p className="font-bold text-center">No posts yet.</p>;
 
   return (
-    <div className="grid gap-4">
+    <div className="flex flex-col gap-4">
       {role === "admin" ? (
         <>
           <a

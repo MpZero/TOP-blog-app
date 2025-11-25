@@ -4,7 +4,7 @@ import parse from "html-react-parser";
 import useFetchPosts from "../src/hooks/useFetchPosts";
 import {
   postComment,
-  handleDeleteComment,
+  deleteComment,
   handleDeletePost,
   updateComment,
 } from "../src/api/api";
@@ -35,18 +35,11 @@ export default function PostDetail() {
         ...post,
         comments: [...post.comments, commentWithUser],
       });
-      setMessage("");
+      // setMessage("");
     }
   };
 
-  const handleUpdateComment = async (
-    event,
-    updatedComment,
-    commentId,
-    postId
-  ) => {
-    event.preventDefault();
-
+  const handleUpdateComment = async (updatedComment, commentId, postId) => {
     const editedComment = await updateComment(
       updatedComment,
       commentId,
@@ -79,6 +72,24 @@ export default function PostDetail() {
     }
   };
 
+  const handleDeleteComment = async (id, commentId) => {
+    console.log(id, commentId);
+
+    const deletedComment = await deleteComment(id, commentId);
+    // console.log(`handleDeleteComment`, deletedComment.comment);
+
+    const updatedArray = await post.comments.filter(
+      (item) => item.id !== deletedComment.comment.id
+    );
+
+    if (setPost) {
+      setPost({
+        ...post,
+        comments: updatedArray,
+      });
+    }
+  };
+
   if (loading) return <p>Loading...</p>;
   if (!post) return <p>Post not found.</p>;
 
@@ -86,9 +97,9 @@ export default function PostDetail() {
     <article className="flex flex-col p-2 bg-stone-800  rounded shadow">
       <div className="bg-stone-700 rounded p-1 mb-2 ">
         <h1 className="text-3xl font-bold mb-0.5">{post.title}</h1>
-        <p className="text-xs  bg-stone-600 p-1 rounded">
+        <div className="text-xs  bg-stone-600 p-1 rounded">
           {parse(post.content)}
-        </p>
+        </div>
       </div>
 
       <div className="flex flex-1 gap-2 mb-4">
@@ -131,9 +142,9 @@ export default function PostDetail() {
                 <p className="text-stone-200">
                   Posted {new Date(c.date).toLocaleDateString()}
                 </p>
-                <p className="text-stone-200 flex gap-0.5 border-b-1 border-stone-600">
+                <div className="text-stone-200 flex gap-0.5 border-b-1 border-stone-600">
                   By: <p className="font-bold">{c.user.name}</p>
-                </p>
+                </div>
 
                 {isEditing ? (
                   <textarea
@@ -149,13 +160,8 @@ export default function PostDetail() {
                   <div className="flex gap-2 mt-1">
                     {isEditing ? (
                       <button
-                        onClick={(event) =>
-                          handleUpdateComment(
-                            event,
-                            updatedComment,
-                            c.id,
-                            post.id
-                          )
+                        onClick={() =>
+                          handleUpdateComment(updatedComment, c.id, post.id)
                         }
                         className="flex-1 px-3 py-1 bg-emerald-600 rounded hover:bg-emerald-500 hover:-translate-y-0.5 transition-all duration-400 ease-in-out cursor-pointer"
                       >

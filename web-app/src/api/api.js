@@ -47,7 +47,7 @@ const updateComment = async (newComment, cid, id) => {
   }
 };
 
-const handleDeleteComment = async (id, cid) => {
+const deleteComment = async (id, cid) => {
   try {
     const response = await fetch(`${apiUrl}/posts/${id}/comment/${cid}`, {
       method: "DELETE",
@@ -58,7 +58,8 @@ const handleDeleteComment = async (id, cid) => {
     });
     if (response.ok) {
       const data = await response.json();
-      console.log("Comment deleted successfully:", data);
+      // console.log("Comment deleted successfully:", data);
+      return data;
     } else {
       console.error("Failed to delete comment:", response.statusText);
     }
@@ -99,10 +100,4 @@ const logout = async () => {
   }
 };
 
-export {
-  postComment,
-  updateComment,
-  handleDeleteComment,
-  handleDeletePost,
-  logout,
-};
+export { postComment, updateComment, deleteComment, handleDeletePost, logout };
