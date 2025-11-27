@@ -5,8 +5,12 @@ async function findPost(id) {
     where: {
       id: id,
     },
+
     include: {
       comments: {
+        orderBy: {
+          date: "asc",
+        },
         include: {
           user: {
             select: {
