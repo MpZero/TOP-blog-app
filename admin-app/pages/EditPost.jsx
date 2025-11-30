@@ -61,24 +61,32 @@ export default function EditPost() {
   if (loading) return <p>Loading...</p>;
 
   return (
-    <form onSubmit={editPost}>
-      <label htmlFor="title">Title</label>
+    <form
+      onSubmit={editPost}
+      className="flex flex-col gap-2  bg-stone-800 rounded p-2"
+    >
+      <label htmlFor="title" className="font-bold">
+        Title
+      </label>
       <input
         type="text"
         placeholder="Post title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         id="title"
-        className="mb-2 p-2 w-full border rounded bg-white text-black"
+        className=" p-2 text-xs border rounded bg-white text-black"
         required
       />
-      <label htmlFor="content">Content</label>
+      <label htmlFor="content" className="font-bold">
+        Content
+      </label>
       <TinyMCE content={content} onChange={setContent} />
       <button
-        className="mt-2 px-4 py-1 bg-green-500 rounded hover:bg-green-600"
+        className="flex-1 p-1 rounded text-center font-bold cursor-pointer bg-green-600 hover:bg-green-500
+         hover:-translate-y-0.5 transition-all duration-400 ease-in-out "
         type="submit"
       >
-        Save
+        Update post
       </button>
     </form>
   );

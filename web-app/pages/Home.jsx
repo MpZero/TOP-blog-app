@@ -22,12 +22,12 @@ export default function Home() {
     return <p className="font-bold text-center">No posts yet.</p>;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 md:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ">
       {role === "admin" ? (
         <>
           <a
             href="http://localhost:5174/posts/new"
-            className=" bg-blue-500 hover:bg-blue-400 hover:-translate-y-0.5 transition-all duration-400 ease-in-out p-2 rounded text-center font-bold"
+            className=" bg-blue-500 hover:bg-blue-400 hover:-translate-y-0.5 transition-all duration-400 ease-in-out p-2 rounded text-center font-bold col-span-full md:p-4"
           >
             Create post
           </a>
@@ -40,7 +40,7 @@ export default function Home() {
           </p>
           <h2 className="text-2xl font-semibold">{post.title}</h2>
 
-          <p className="text-stone-300 mb-4 line-clamp-3">
+          <p className="text-stone-300 mb-4 line-clamp-1">
             {stripHtmlTags(post.content)}
           </p>
           <div className="flex gap-2">

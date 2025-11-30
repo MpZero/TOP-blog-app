@@ -36,7 +36,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="max-w-sm mx-auto bg-stone-800 p-4 rounded-xl">
+    <div className="max-w-sm mx-auto mt-16 bg-stone-800 p-4 rounded-xl">
       <h1 className="mb-4 font-bold text-xl">Login</h1>
       <form className=" flex flex-col gap-1" onSubmit={handleLogin}>
         <label htmlFor="username">Username:</label>
