@@ -9,7 +9,6 @@ async function postComment(req, res) {
     const content = req.body.content;
     const postId = Number(req.params.id);
     const userId = req.user.id;
-    console.log(`content:`, content, `postId:`, postId, `userId:`, userId);
 
     if (!postId) {
       return res.status(400).json({ message: "Invalid Post ID." });
@@ -22,7 +21,6 @@ async function postComment(req, res) {
     }
 
     const comment = await createComment(content, userId, postId);
-    console.log(`CommentController: `, comment);
 
     res.status(200).json({
       comment,
@@ -38,7 +36,6 @@ async function updateComment(req, res) {
   try {
     const content = req.body.content;
     const commentId = Number(req.params.cid);
-    console.log(`content: `, content, `commentId:`, commentId);
 
     if (!commentId || isNaN(commentId) || commentId <= 0) {
       return res.status(400).json({ message: "Invalid Comment ID." });
@@ -65,13 +62,11 @@ async function updateComment(req, res) {
 async function deleteComment(req, res) {
   try {
     const commentId = Number(req.params.cid);
-    console.log(commentId);
 
     if (!commentId || isNaN(commentId) || commentId <= 0) {
       return res.status(400).json({ message: "Invalid Post ID." });
     }
     const comment = await deletecommentQuery(commentId);
-    // console.log(`commentcontroller`, comment);
 
     res.status(200).json({
       comment,

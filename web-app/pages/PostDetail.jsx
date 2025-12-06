@@ -75,10 +75,7 @@ export default function PostDetail() {
   };
 
   const handleDeleteComment = async (id, commentId) => {
-    console.log(id, commentId);
-
     const deletedComment = await deleteComment(id, commentId);
-    console.log(`handleDeleteComment`, deletedComment.comment);
 
     const updatedArray = await post.comments.filter(
       (item) => item.id !== deletedComment.comment.id
@@ -98,15 +95,13 @@ export default function PostDetail() {
   return (
     <article className="flex flex-col p-2 bg-stone-800  rounded shadow">
       <div className="bg-stone-700 rounded p-1 mb-2 ">
-        <h1 className="text-3xl font-bold mb-0.5">{post.title}</h1>
-        <div className="text-xs  bg-stone-600 p-1 rounded">
-          {parse(post.content)}
-        </div>
+        <h1 className=" font-bold mb-0.5">{post.title}</h1>
+        <div className="  bg-stone-600 p-1 rounded">{parse(post.content)}</div>
       </div>
 
-      <div className="flex flex-1 gap-2 mb-4">
+      <div className="flex flex-1 gap-2 mb-4 text-center">
         <a
-          className="flex-1 px-3 py-1 bg-blue-600 rounded hover:bg-blue-500  hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
+          className="flex-1 px-4 py-2 bg-blue-600 rounded hover:bg-blue-500  hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
           href={`http://localhost:5174/posts/${post.id}`}
         >
           {" "}
@@ -116,7 +111,7 @@ export default function PostDetail() {
           onClick={() => {
             handleDeletePost(post.id);
           }}
-          className="flex-1 px-3 py-1 bg-red-600 rounded hover:bg-red-500 cursor-pointer
+          className="flex-1 px-4 py-2 bg-red-600 rounded hover:bg-red-500 cursor-pointer
           hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
         >
           Delete
@@ -128,7 +123,7 @@ export default function PostDetail() {
           {post.comments.length == 0 ? (
             <p className=" font-semibold mb-2">No comments yet!</p>
           ) : (
-            <p className="text-xl font-semibold mb-2">Comments</p>
+            <p className=" font-semibold mb-2">Comments</p>
           )}
         </div>
 
@@ -139,7 +134,7 @@ export default function PostDetail() {
             return (
               <li
                 key={c.id}
-                className="bg-stone-700 p-2 rounded text-xs flex flex-col gap-0.5"
+                className="bg-stone-700 p-2 rounded  flex flex-col gap-0.5"
               >
                 <p className="text-stone-200">
                   Posted {new Date(c.date).toLocaleDateString()}
@@ -157,13 +152,13 @@ export default function PostDetail() {
                   <p className="text-stone-200">{c.content}</p>
                 )}
                 {(isOwner || isAdmin) && (
-                  <div className="flex gap-2 mt-1">
+                  <div className="flex gap-2 mt-1 md:justify-center">
                     {isOwner && (
                       <>
                         {isEditing ? (
                           <button
                             onClick={() => handleUpdateComment(c.id, post.id)}
-                            className="flex-1 px-3 py-1 
+                            className="flex-1 md:max-w-3xs px-4 py-2 
                             bg-emerald-600 rounded hover:bg-emerald-500 hover:-translate-y-0.5 transition-all duration-400 ease-in-out cursor-pointer"
                           >
                             Save
@@ -174,7 +169,7 @@ export default function PostDetail() {
                               setUpdateCommentId(c.id);
                               setUpdatedComment(c.content);
                             }}
-                            className="flex-1 px-3 py-1 bg-blue-600 rounded hover:bg-blue-500 cursor-pointer  hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
+                            className="flex-1 md:max-w-3xs px-4 py-2  bg-blue-600 rounded hover:bg-blue-500 cursor-pointer  hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
                           >
                             Edit
                           </button>
@@ -183,7 +178,7 @@ export default function PostDetail() {
                     )}
                     <button
                       onClick={() => handleDeleteComment(id, c.id)}
-                      className="flex-1 px-3 py-1 bg-red-600 rounded hover:bg-red-500 cursor-pointer hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
+                      className="flex-1 md:max-w-3xs px-4 py-2  bg-red-600 rounded hover:bg-red-500 cursor-pointer hover:-translate-y-0.5 transition-all duration-400 ease-in-out"
                     >
                       Delete
                     </button>
@@ -196,9 +191,9 @@ export default function PostDetail() {
             onSubmit={(event) => handlePostComment(event, comment, post.id)}
             className="flex flex-col flex-1 gap-2"
           >
-            <p className="text-xs font-bold">Add a new comment!</p>
+            <p className="font-bold">Add a new comment!</p>
             <textarea
-              className="bg-white  p-1 text-xs text-stone-800 rounded"
+              className="bg-white  p-1  text-stone-800 rounded"
               name="text"
               id="text"
               value={comment}
@@ -206,7 +201,7 @@ export default function PostDetail() {
             ></textarea>
             <button
               type="submit"
-              className="flex-1 px-3 py-1 text-center bg-emerald-600 rounded hover:bg-emerald-500  hover:-translate-y-0.5 transition-all duration-400 ease-in-out cursor-pointer"
+              className="flex-1 px-4 py-2  bg-emerald-600 rounded hover:bg-emerald-500  hover:-translate-y-0.5 transition-all duration-400 ease-in-out cursor-pointer"
             >
               Submit comment
             </button>

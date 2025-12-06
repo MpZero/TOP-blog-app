@@ -3,8 +3,6 @@ const getCookie = async (name) => {
   for (let i = 0; i < cookies.length; i++) {
     let cookie = cookies[i].trim();
     if (cookie.startsWith(name + "=")) {
-      console.log(`getcookie`);
-
       return cookie.substring(name.length + 1, cookie.length);
     }
   }
@@ -13,6 +11,5 @@ const getCookie = async (name) => {
 
 export const readCookie = async () => {
   const token = await getCookie("token");
-  console.log(token);
   return token;
 };

@@ -9,7 +9,6 @@ async function createUser(user) {
       password: await genPassword(user.password),
     },
   });
-  console.log(user1);
 
   return user1;
 }

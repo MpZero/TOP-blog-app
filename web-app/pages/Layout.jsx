@@ -3,6 +3,8 @@ import { logout } from "../src/api/api";
 import { useNavigate } from "react-router";
 
 export default function Layout() {
+  const user = localStorage.getItem("username");
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -10,7 +12,7 @@ export default function Layout() {
       logout();
       navigate("/login");
     } catch (error) {
-      console.log(error);
+      console.error(`Couldn't logout: ${error}`);
     }
   };
   return (
@@ -19,13 +21,18 @@ export default function Layout() {
         <Link to="/" className=" font-bold ">
           My Blog
         </Link>
-        <nav className=" flex gap-6 ">
-          <Link to="/login" className="hover:text-emerald-400">
-            Login
-          </Link>
-          <Link to="/register" className="hover:text-emerald-400">
-            Register
-          </Link>
+        <nav className=" flex gap-6 mr-2">
+          {!user ? (
+            <>
+              <Link to="/login" className="hover:text-emerald-400">
+                Login
+              </Link>
+              <Link to="/register" className="hover:text-emerald-400">
+                Register
+              </Link>
+            </>
+          ) : null}
+
           <button
             onClick={() => handleLogout()}
             className="text-red-500 hover:text-red-400 cursor-pointer"

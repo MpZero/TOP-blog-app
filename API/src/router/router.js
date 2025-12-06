@@ -24,16 +24,19 @@ router.get("/health", (req, res) => {
   res.json({ ok: true, message: "Hello world" });
 });
 
-function isAdmin(req, res, next) {
-  try {
-    if (req.user.role === "admin") {
-      console.log("user is admin");
-    }
-  } catch (error) {
-    console.log("user is not admin");
+const isAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ message: "Not authenticated" });
   }
-  next();
-}
+
+  if (req.user.role === "admin") {
+    return next();
+  } else {
+    return res.status(403).json({
+      message: "Access denied: Administrator privileges needed",
+    });
+  }
+};
 
 // Public
 router.get("/", getPosts);
@@ -42,6 +45,7 @@ router.post("/register", postRegister);
 router.post("/login", postLogin);
 
 router.use(passport.authenticate("jwt", { session: false }));
+
 // Admin
 router.post("/posts/new", isAdmin, postPosts);
 router.patch("/posts/:id", isAdmin, updatePostInfo);
@@ -51,7 +55,5 @@ router.delete("/posts/:id", isAdmin, deletePost);
 router.post("/posts/:id/comment", postComment);
 router.patch("/posts/:id/comment/:cid", updateComment);
 router.delete("/posts/:id/comment/:cid/", deleteComment);
-
-// router.post("/logout", postLogout);
 
 module.exports = router;

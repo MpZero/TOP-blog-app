@@ -24,7 +24,6 @@ async function postRegister(req, res) {
 async function postLogin(req, res) {
   try {
     const { username, password } = req.body;
-    console.log(username, password);
 
     if (!username || !password) {
       return res.status(400).json({ error: "Username and password required" });
@@ -60,7 +59,4 @@ async function postLogin(req, res) {
   }
 }
 
-// async function postLogout(req, res) {
-//   console.log(`cookie destroyed doe`);
-// }
 module.exports = { postRegister, postLogin };

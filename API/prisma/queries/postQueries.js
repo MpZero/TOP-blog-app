@@ -22,18 +22,19 @@ async function findPost(id) {
       },
     },
   });
-  console.log(post);
   return post;
 }
 
 async function findPosts() {
-  const post = await prisma.post.findMany();
-  console.log(post);
+  const post = await prisma.post.findMany({
+    orderBy: {
+      date: "asc",
+    },
+  });
   return post;
 }
 
 async function createPost(id, title, content) {
-  console.log(`createPost`, title, content);
   const post = await prisma.post.create({
     data: {
       authorId: id,
@@ -41,7 +42,6 @@ async function createPost(id, title, content) {
       content: content,
     },
   });
-  console.log(`created post!`, post);
   return post;
 }
 async function deletePostQuery(id) {
@@ -50,7 +50,6 @@ async function deletePostQuery(id) {
       id: id,
     },
   });
-  // console.log(post);
   return post;
 }
 
@@ -66,7 +65,6 @@ async function updatePostQuery(id, newPost) {
       },
     },
   });
-  // console.log(post);
   return post;
 }
 

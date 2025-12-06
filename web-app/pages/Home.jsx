@@ -3,12 +3,7 @@ import useFetchPosts from "../src/hooks/useFetchPosts";
 
 export default function Home() {
   const { data: posts, loading } = useFetchPosts();
-  // const posts = [];
-  // const loading = true;
   const role = localStorage.getItem("role");
-  console.log(role);
-
-  console.log(posts);
 
   function stripHtmlTags(htmlString) {
     if (!htmlString || typeof htmlString !== "string") {

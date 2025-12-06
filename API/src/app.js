@@ -5,6 +5,7 @@ const passport = require("./passport/passport");
 require("dotenv").config();
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const PORT = process.env.PORT;
 
 app.use(cookieParser());
 app.use(
@@ -20,8 +21,6 @@ app.use(passport.initialize());
 
 app.use("/", router);
 
-app.listen(8000, () => {
-  console.log("app listening 8000");
-});
+app.listen(PORT || 8000);
 
 module.exports = app;

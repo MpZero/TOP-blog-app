@@ -21,9 +21,6 @@ export default function Register() {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        console.log(data);
-        console.log("Registration successful:", data);
         navigate(`/login`);
       } else {
         console.error("Registration failed:", response.statusText);

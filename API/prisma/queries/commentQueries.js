@@ -29,7 +29,6 @@ async function deletecommentQuery(id) {
       id: id,
     },
   });
-  // console.log(`succesfuly deleted comment ID ${id}`, comment);
   return comment;
 }
 

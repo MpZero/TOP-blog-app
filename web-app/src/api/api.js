@@ -14,10 +14,9 @@ const postComment = async (message, id) => {
 
     if (response.ok) {
       const data = await response.json();
-      console.log("Comment posted successfully API:", data);
       return data;
     } else {
-      console.error("comment failed:", response.statusText);
+      throw new Error(`Failed to create comment ${response.statusText}`);
     }
   } catch (error) {
     console.error("Network error:", error);
@@ -37,10 +36,9 @@ const updateComment = async (newComment, cid, id) => {
 
     if (response.ok) {
       const data = await response.json();
-      console.log("Comment updated successfully:", data);
       return data;
     } else {
-      console.log("Failed to update comment", response.statusText);
+      throw new Error(`Failed to update comment ${response.statusText}`);
     }
   } catch (error) {
     console.error("Network error:", error);
@@ -58,10 +56,9 @@ const deleteComment = async (id, cid) => {
     });
     if (response.ok) {
       const data = await response.json();
-      // console.log("Comment deleted successfully:", data);
       return data;
     } else {
-      console.error("Failed to delete comment:", response.statusText);
+      throw new Error(`Failed to delete comment ${response.statusText}`);
     }
   } catch (error) {
     console.error("Network error:", error);
@@ -69,8 +66,6 @@ const deleteComment = async (id, cid) => {
 };
 
 const handleDeletePost = async (id) => {
-  console.log(`delete post `, id);
-
   try {
     const response = await fetch(`${apiUrl}/posts/${id}`, {
       method: "DELETE",
@@ -80,13 +75,12 @@ const handleDeletePost = async (id) => {
       },
     });
     if (response.ok) {
-      console.log("Post deleted");
       window.location.href = "http://localhost:5173";
     } else {
-      console.error("Failed to delete post:", response.statusText);
+      throw new Error(`Failed to delete post ${response.statusText}`);
     }
   } catch (error) {
-    console.log(error);
+    console.error("Network error:", error);
   }
 };
 
@@ -94,9 +88,8 @@ const logout = async () => {
   try {
     cookieStore.delete("token");
     localStorage.clear();
-    console.log(`localStorage cleared`); // WORKS
-  } catch (err) {
-    console.error("Logout failed:", err);
+  } catch (error) {
+    console.error("Logout failed:", error);
   }
 };
 

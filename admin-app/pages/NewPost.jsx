@@ -22,11 +22,8 @@ export default function NewPost() {
         credentials: "include",
         body: JSON.stringify({ title, content }),
       });
-      console.log(`response`, response);
 
       if (response.ok) {
-        const data = await response.json();
-        console.log("post created successfully:", data);
         setTitle("");
         setContent("");
         window.location.href = "http://localhost:5173";
@@ -40,7 +37,7 @@ export default function NewPost() {
 
   return (
     <form
-      className="flex flex-col gap-2  bg-stone-800 rounded p-2"
+      className=" flex flex-col gap-2 bg-stone-800 rounded p-2"
       onSubmit={handlePost}
     >
       <label htmlFor="title" className="font-bold">
@@ -61,7 +58,7 @@ export default function NewPost() {
       </label>
       <TinyMCE content={content} onChange={setContent} />
       <button
-        className=" flex-1 p-1 rounded text-center font-bold cursor-pointer bg-green-600 hover:bg-green-500
+        className="  flex-1 p-2 rounded text-center font-bold cursor-pointer lg:mx-auto lg:min-w-xl bg-green-600 hover:bg-green-500
          hover:-translate-y-0.5 transition-all duration-400 ease-in-out 
         "
         type="submit"
